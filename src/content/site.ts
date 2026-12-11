@@ -292,10 +292,11 @@ export const siteContent = {
       "Software nach Maß",
       "Etwas anderes",
     ],
-    privacyLabel:
-      "Ich bin damit einverstanden, dass meine Angaben zur Bearbeitung der Anfrage verarbeitet werden. Details in der",
+    privacyBefore: "Ich habe die",
     privacyLink: "Datenschutzerklärung",
-    submit: "Anfrage absenden",
+    privacyAfter:
+      "gelesen und stimme der Verarbeitung meiner Daten zur Bearbeitung der Anfrage zu.",
+    submit: "Nachricht senden",
   },
   footer: {
     note: "© 2026 Bootlabs · Software, Hardware & Gaming",
