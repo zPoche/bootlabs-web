@@ -28,6 +28,18 @@ src/content/site.ts
 
 Dort brand, Navigation, Hero, Sections, Kontakt und Footer pflegen.
 
+## Deployment (Plesk, statisch)
+
+Plesk liefert das eingecheckte Verzeichnis `deploy/` als Dokumentenroot aus und braucht keinen Build-Schritt. `deploy/` ist **generiert** (statischer Next.js-Export, `output: "export"`) und darf nicht von Hand bearbeitet werden. Nach jeder inhaltlichen oder Code-Änderung:
+
+```bash
+npm run build:deploy
+git add deploy
+git commit
+```
+
+Das Skript baut nach `out/`, löscht veraltete generierte Dateien in `deploy/` und kopiert den Export hinein. Handgepflegt und daher erhalten bleiben `deploy/api/`, `deploy/favicon.svg` und `deploy/.htaccess` (Apache-Regeln für URLs mit und ohne `/`, z. B. `/datenschutz` und `/datenschutz/`). Das Copyright-Jahr wird im Browser gesetzt und muss nicht neu gebaut werden.
+
 ## Kontaktformular
 
 Das Formular postet auf `/api/contact.php`. Die Skripte liegen in `deploy/api/` und gehören auf den Plesk-Webspace nach `httpdocs/api/`. PHP muss für die Domain aktiv sein, der Mailversand läuft über `mail()` an `info@bootlabs.de`.
@@ -56,5 +68,6 @@ Die Vorlage einmal nach `httpdocs/turnstile-secret.php` kopieren und dort die We
 | --- | --- |
 | `npm run dev` | Dev-Server |
 | `npm run build` | Production-Build |
-| `npm run start` | Production-Server |
+| `npm run build:deploy` | Statischen Export bauen und nach `deploy/` kopieren |
+| `npm run start` | Production-Server (bei `output: "export"` nicht nutzbar, stattdessen `deploy/` ausliefern) |
 | `npm run lint` | ESLint |
