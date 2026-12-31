@@ -299,7 +299,7 @@ export const siteContent = {
     submit: "Nachricht senden",
   },
   footer: {
-    note: "© 2026 Bootlabs · Software, Hardware & Gaming",
+    copyright: { fallbackYear: 2026, text: "Bootlabs · Software, Hardware & Gaming" },
     links: [
       { label: "Kontakt", href: "/#kontakt" },
       { label: "Impressum", href: "/impressum" },

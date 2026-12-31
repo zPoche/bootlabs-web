@@ -1,4 +1,5 @@
 import { siteContent } from "@/content/site";
+import { CopyrightYear } from "./CopyrightYear";
 import { BootLogo } from "./BootLogo";
 
 export function SiteFooter() {
@@ -13,7 +14,10 @@ export function SiteFooter() {
             </a>
           ))}
         </nav>
-        <p>{siteContent.footer.note}</p>
+        <p>
+          © <CopyrightYear fallbackYear={siteContent.footer.copyright.fallbackYear} />{" "}
+          {siteContent.footer.copyright.text}
+        </p>
       </div>
     </footer>
   );
